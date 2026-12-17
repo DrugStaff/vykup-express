@@ -719,7 +719,7 @@ a.acc-in:hover, a.acc-in:focus-visible { border-color: var(--gold); box-shadow: 
 @media (prefers-reduced-motion: reduce) { .acc-in, .acc-ico.live i::after, .a1 .acc-t b { animation: none; } }
 
 /* ===================== v5: big NONSTOP 24/7 accent ===================== */
-.acc.a1 { top: -9%; left: -44%; z-index: 3; }
+.acc.a1 { top: -11%; left: -32%; z-index: 3; }
 .b247 { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; padding: 18px 26px 16px 24px; border-radius: 26px;
   background: radial-gradient(120% 120% at 20% 0%, rgba(58, 46, 22, .92), rgba(14, 12, 9, .94) 70%);
   border: 1.5px solid rgba(244, 224, 170, .55);
