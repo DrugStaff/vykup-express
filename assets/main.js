@@ -13,14 +13,14 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   /* ---------- language ---------- */
+  // Сайт завжди відкривається чеською. Інша мова тільки якщо людина сама перемкнула її в цьому візиті
+  // (sessionStorage, щоб не скидалась при переході між сторінками) або посилання має ?lang=de / ?lang=ru (реклама).
+  function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  try { localStorage.removeItem("ve_lang"); } catch (e) {}
   function pickLang() {
     var q = (location.search.match(/[?&]lang=(cs|de|ru)/) || [])[1];
     if (q) return q;
-    var s = store("ve_lang"); if (LANGS.indexOf(s) > -1) return s;
-    var n = (navigator.languages || [navigator.language || "cs"]).join(",").toLowerCase();
-    var first = n.split(",")[0].slice(0, 2);
-    if (first === "de") return "de";
-    if (first === "ru" || first === "uk" || first === "be") return "ru";
+    var s = sess("ve_lang"); if (LANGS.indexOf(s) > -1) return s;
     return "cs";
   }
   var lang = pickLang();
@@ -29,7 +29,7 @@
   W.VE_t = function (k) { return t(k); };
 
   function applyLang(l, animate) {
-    lang = l; R.lang = l === "cs" ? "cs" : l; store("ve_lang", l);
+    lang = l; R.lang = l === "cs" ? "cs" : l; sess("ve_lang", l);
     $$("[data-i18n]").forEach(function (el) { var v = t(el.getAttribute("data-i18n")); if (v) el.textContent = v; });
     $$("[data-i18n-html]").forEach(function (el) { var v = t(el.getAttribute("data-i18n-html")); if (v) el.innerHTML = v; });
     $$("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.getAttribute("data-i18n-ph")); });

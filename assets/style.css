@@ -717,3 +717,38 @@ a.acc-in:hover, a.acc-in:focus-visible { border-color: var(--gold); box-shadow: 
   .a1 .acc-t b { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .acc-in, .acc-ico.live i::after, .a1 .acc-t b { animation: none; } }
+
+/* ===================== v5: big NONSTOP 24/7 accent ===================== */
+.acc.a1 { top: -9%; left: -44%; z-index: 3; }
+.b247 { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; padding: 18px 26px 16px 24px; border-radius: 26px;
+  background: radial-gradient(120% 120% at 20% 0%, rgba(58, 46, 22, .92), rgba(14, 12, 9, .94) 70%);
+  border: 1.5px solid rgba(244, 224, 170, .55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .65), 0 0 60px rgba(214, 178, 110, .22), inset 0 1px 0 rgba(255, 245, 210, .15);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transform: rotate(-4deg); animation: b247Float 7s ease-in-out infinite; }
+.b247::after { content: ""; position: absolute; inset: 5px; border-radius: 21px; border: 1px dashed rgba(214, 178, 110, .28); pointer-events: none; }
+.b247-k { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-body); font-weight: 800; font-size: 17px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-hi); }
+.b247-dot { position: relative; width: 11px; height: 11px; border-radius: 50%; background: #5fe08a; box-shadow: 0 0 14px #5fe08a; flex: none; }
+.b247-dot::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid #5fe08a; opacity: 0; animation: accPulse 2.2s ease-out infinite; }
+.b247-n { display: block; font-family: var(--f-body); font-weight: 800; font-size: clamp(78px, 7.6vw, 116px); line-height: .9; letter-spacing: -.045em; margin: 6px 0 4px -4px;
+  background: linear-gradient(100deg, #9a7530 0%, #e9c983 22%, #fff3cf 45%, #e2bd72 62%, #a47c33 100%); background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 5s linear infinite;
+  filter: drop-shadow(0 4px 0 rgba(60, 40, 10, .6)) drop-shadow(0 0 26px rgba(214, 178, 110, .45)); }
+.b247-s { font-family: var(--f-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+@keyframes b247Float { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(-4deg) translateY(-8px); } }
+@media (max-width: 1180px) and (min-width: 861px) {
+  .acc.a1 { top: -14%; left: -30%; }
+  .b247 { padding: 14px 20px 12px 18px; } .b247-k { font-size: 14px; } .b247-n { font-size: 74px; }
+}
+@media (max-width: 860px) {
+  .acc.a1 { position: static; }
+  .b247 { padding: 11px 15px 9px 15px; border-radius: 18px; transform: rotate(-3deg); animation: none; }
+  .b247::after { inset: 4px; border-radius: 14px; }
+  .b247-k { font-size: 11.5px; letter-spacing: .26em; gap: 7px; }
+  .b247-dot { width: 8px; height: 8px; }
+  .b247-n { font-size: 62px; margin: 3px 0 2px -2px; }
+  .b247-s { font-size: 8.5px; letter-spacing: .14em; }
+  .accents { gap: 10px; }
+}
+@media (max-width: 400px) { .b247-n { font-size: 54px; } }
+@media (prefers-reduced-motion: reduce) { .b247, .b247-n, .b247-dot::after { animation: none; } }
