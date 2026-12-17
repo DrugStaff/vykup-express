@@ -654,3 +654,66 @@ dl.cinfo { margin: 0; }
 @media (max-width: 560px) { .logo .lg-emblem { height: 40px; } .logo .lg-word { height: 25px; } }
 .seal .coin.emblem { inset: 6%; }
 @media (max-width: 860px) { .seal { margin-bottom: -18px; } }
+
+/* ===================== v4: accents around the hero emblem (24/7 · zavolat · peníze) ===================== */
+.hero-side { position: relative; justify-self: center; width: min(100%, 420px); }
+.hero-side .seal { width: 100%; }
+.accents { list-style: none; margin: 0; padding: 0; }
+.acc { position: absolute; z-index: 2; }
+.acc.a1 { top: 4%; left: -16%; }
+.acc.a2 { top: 47%; right: -12%; }
+.acc.a3 { bottom: 3%; left: -10%; }
+.acc-in {
+  display: inline-flex; align-items: center; gap: 11px; padding: 8px 18px 8px 8px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(34, 29, 20, .82), rgba(16, 14, 10, .86));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(214, 178, 110, .42);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(244, 224, 170, .1);
+  color: var(--ivory); text-decoration: none; white-space: nowrap;
+  animation: accFloat 7s ease-in-out infinite;
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease);
+}
+.a2 .acc-in { animation-delay: -2.3s; }
+.a3 .acc-in { animation-delay: -4.6s; }
+a.acc-in:hover, a.acc-in:focus-visible { border-color: var(--gold); box-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 0 4px rgba(214, 178, 110, .14), 0 0 34px rgba(214, 178, 110, .25); outline: 0; }
+.acc-ico {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gold-grad); background-size: 200% 100%; color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 230, .55), 0 4px 12px rgba(214, 178, 110, .25);
+}
+.acc-ico svg { width: 19px; height: 19px; }
+.acc-ico.live { background: radial-gradient(circle at 50% 40%, #1f2a20, #0f1510); box-shadow: inset 0 0 0 1px rgba(143, 199, 160, .45); }
+.acc-ico.live i { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #5fe08a; box-shadow: 0 0 12px #5fe08a; }
+.acc-ico.live i::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid #5fe08a; opacity: 0; animation: accPulse 2.2s ease-out infinite; }
+.acc-t { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.acc-t small { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.acc-t b { font-family: var(--f-body); font-weight: 700; font-size: 15.5px; letter-spacing: .01em; margin-top: 3px; }
+.a1 .acc-t b { font-family: var(--f-display); font-size: 22px; font-weight: 600; letter-spacing: .02em; margin-top: 0; background: var(--gold-grad); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s linear infinite; }
+@keyframes accFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes accPulse { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
+@media (max-width: 1180px) and (min-width: 861px) {
+  .acc-in { gap: 9px; padding: 6px 14px 6px 6px; }
+  .acc-ico { width: 32px; height: 32px; } .acc-ico svg { width: 16px; height: 16px; }
+  .acc-t small { font-size: 9.5px; letter-spacing: .12em; }
+  .acc-t b { font-size: 14px; } .a1 .acc-t b { font-size: 19px; }
+  .acc.a1 { top: -3%; left: -8%; } .acc.a2 { top: 68%; right: -8%; } .acc.a3 { bottom: -6%; left: -6%; }
+}
+@media (max-width: 860px) {
+  .hero-side { grid-row: 1; width: 100%; display: flex; align-items: center; gap: 12px; margin-bottom: -10px; }
+  .hero-side .seal { order: 2; flex: none; width: min(46vw, 200px); margin: 0; }
+  .accents { order: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; align-items: flex-start; }
+  .acc { position: static; max-width: 100%; }
+  .acc-in { gap: 9px; padding: 6px 13px 6px 6px; white-space: normal; animation: none; }
+  .acc-ico { width: 30px; height: 30px; }
+  .acc-ico svg { width: 15px; height: 15px; }
+  .acc-t small { font-size: 9px; letter-spacing: .12em; }
+  .acc-t b { font-size: 13px; margin-top: 2px; }
+  .a1 .acc-t b { font-size: 17px; white-space: nowrap; }
+  .acc-t small { white-space: nowrap; }
+}
+@media (max-width: 400px) {
+  .hero-side .seal { width: 40vw; }
+  .acc-t small { letter-spacing: .05em; }
+  .a1 .acc-t b { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .acc-in, .acc-ico.live i::after, .a1 .acc-t b { animation: none; } }
