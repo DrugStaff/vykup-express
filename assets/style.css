@@ -752,3 +752,16 @@ a.acc-in:hover, a.acc-in:focus-visible { border-color: var(--gold); box-shadow: 
 }
 @media (max-width: 400px) { .b247-n { font-size: 54px; } }
 @media (prefers-reduced-motion: reduce) { .b247, .b247-n, .b247-dot::after { animation: none; } }
+
+/* ===================== v6: ZASTAVÁRNA NONSTOP label ===================== */
+.b247-k { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; letter-spacing: 0; }
+.b247-z { font-family: var(--f-body); font-weight: 800; font-size: 27px; line-height: 1; letter-spacing: .07em; text-transform: uppercase; color: var(--ivory); text-shadow: 0 2px 0 rgba(0, 0, 0, .55), 0 0 18px rgba(244, 224, 170, .25); }
+.b247-ns { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-body); font-weight: 800; font-size: 23px; line-height: 1.1; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-hi); }
+.b247-n { margin-top: 8px; }
+@media (max-width: 1180px) and (min-width: 861px) { .b247-z { font-size: 22px; } .b247-ns { font-size: 18px; } }
+@media (max-width: 860px) {
+  .b247-z { font-size: 16.5px; letter-spacing: .05em; }
+  .b247-ns { font-size: 13.5px; letter-spacing: .16em; gap: 7px; }
+  .b247-n { margin-top: 4px; }
+}
+@media (max-width: 400px) { .b247-z { font-size: 15px; } .b247-ns { font-size: 12.5px; } }
