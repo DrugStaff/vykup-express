@@ -24,6 +24,7 @@
     return "cs";
   }
   var lang = pickLang();
+  var T0 = D.title; // чеський title з HTML (керується з панелі MMX Dev → SEO)
   function t(k) { return (I18N[lang] && I18N[lang][k]) || (I18N.cs && I18N.cs[k]) || ""; }
   W.VE_t = function (k) { return t(k); };
 
@@ -35,7 +36,7 @@
     $$("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
     $$("[data-i18n-alt]").forEach(function (el) { el.alt = t(el.getAttribute("data-i18n-alt")); });
     if (W.VE_onLang) W.VE_onLang();
-    var tk = PM && PM.getAttribute("data-title"); if (tk) D.title = t(tk);
+    var tk = PM && PM.getAttribute("data-title"); if (tk) D.title = l === "cs" ? T0 : t(tk);
     $$(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
     var ring = $("#ringText"); if (ring) ring.textContent = (t("seal.ring") || "").repeat(2);
     var lf = $("#f-lang"); if (lf) lf.value = l;
